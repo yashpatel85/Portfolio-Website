@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yash Patel | Portfolio</title>
+  <style>
+    /* ===== Google Fonts ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Roboto+Mono&display=swap');
+
+    /* ===== Global Styles ===== */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Segoe UI', Roboto, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover,
+    a:focus {
+      color: #f78166;
+      outline: none;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(247, 129, 102, 0.3);
+      transition: transform 0.3s ease;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+      text-align: center;
+      padding: 80px 20px 40px;
+      border-bottom: 2px solid #21262d;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #f0f6fc;
+      letter-spacing: 2px;
+      text-shadow: 0 0 5px #f78166;
+    }
+    header p {
+      margin: 10px auto 25px;
+      font-size: 1.2rem;
+      color: #8b949e;
+      max-width: 600px;
+      font-weight: 500;
+    }
+    nav {
+      display: inline-flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(88, 166, 255, 0.15);
+      box-shadow: 0 0 8px rgba(88, 166, 255, 0.15);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #f78166;
+      box-shadow: 0 0 12px #f78166;
+      color: #fff;
+      outline: none;
+    }
+    nav a:focus-visible {
+      outline: 3px solid #f78166;
+      outline-offset: 3px;
+    }
+
+    /* ===== Sections ===== */
+    section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      color: #58a6ff;
+      font-weight: 700;
+      font-size: 2.2rem;
+      border-bottom: 3px solid #21262d;
+      padding-bottom: 8px;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    p {
+      font-size: 1.1rem;
+      max-width: 900px;
+      margin-bottom: 1.3rem;
+      line-height: 1.75;
+      color: #c9d1d9;
+    }
+    b {
+      color: #f78166;
+    }
+    ul {
+      padding-left: 20px;
+      max-width: 900px;
+    }
+    li {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* About section with image */
+    #about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      color: #c9d1d9;
+      justify-content: center;
+    }
+    #about img {
+      flex: 1 1 300px;
+      max-width: 350px;
+      box-shadow: 0 0 20px rgba(247, 129, 102, 0.6);
+      border: 2px solid #f78166;
+    }
+    #about div {
+      flex: 2 1 450px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    /* ===== Skills ===== */
+    #skills p {
+      max-width: 700px;
+    }
+
+    /* ===== Experience ===== */
+    #experience ul {
+      list-style-type: disc;
+    }
+    #experience ul li a {
+      color: #58a6ff;
+      font-weight: 600;
+    }
+    #experience ul li a:hover {
+      color: #f78166;
+    }
+
+    /* ===== Projects ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 25px;
+    }
+    .project-card {
+      background: #161b22;
+      border: 1.5px solid #21262d;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(88, 166, 255, 0.15);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(247, 129, 102, 0.5);
+      border-color: #f78166;
+    }
+    .project-card h3 {
+      color: #f78166;
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .project-card p {
+      flex-grow: 1;
+      font-size: 1.1rem;
+      color: #c9d1d9;
+    }
+    /* Project thumbnail */
+    .project-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 6px 15px rgba(247, 129, 102, 0.35);
+      transition: transform 0.3s ease;
+    }
+    .project-thumb:hover {
+      transform: scale(1.05);
+    }
+
+    /* ===== Certifications ===== */
+    #certifications .cert-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      max-width: 700px;
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.12);
+      transition: box-shadow 0.3s ease;
+    }
+    #certifications .cert-card:hover {
+      box-shadow: 0 0 20px #f78166;
+      border-color: #f78166;
+    }
+    #certifications a {
+      font-weight: 600;
+    }
+
+    /* ===== Contact ===== */
+    #contact p {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      background: #161b22;
+      color: #8b949e;
+      border-top: 1px solid #21262d;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 750px) {
+      #about {
+        flex-direction: column;
+        text-align: center;
+      }
+      #about div {
+        flex: none;
+      }
+      nav {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>Yash Sunilbhai Patel</h1>
+    <p>AI & Data Science | Deep Learning | Computer Vision | Ex-Intern @ Zidio Development</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== About ===== -->
+  <section id="about" aria-label="About Me section">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Portrait of Yash Patel" />
+    <div>
+      <h2>About Me</h2>
+      <p>
+        I am a final-year AI & Data Science student at DYPCOE, Pune, specializing in Deep Learning and Computer Vision.
+        I enjoy building intelligent systems, from deepfake detection pipelines to real-time anomaly detection APIs, with deployment-ready solutions.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills" aria-label="Skills section">
+    <h2>Skills</h2>
+    <p><b>Programming:</b> Python, SQL</p>
+    <p><b>Deep Learning:</b> PyTorch, TensorFlow, scikit-learn, timm</p>
+    <p><b>Computer Vision:</b> OpenCV, CNNs, Transfer Learning, Grad-CAM</p>
+    <p><b>Deployment:</b> FastAPI, Flask, Docker, PostgreSQL</p>
+    <p><b>Tools:</b> Git, Jupyter, VS Code, AWS (basic)</p>
+  </section>
+
+  <!-- ===== Experience ===== -->
+  <section id="experience" aria-label="Experience section">
+    <h2>Experience</h2>
+    <p><b>Data Science and Analytics Intern – Zidio Development</b> (Apr 2025 – Jun 2025)</p>
+    <ul>
+      <li>
+        <b>Image Classification System:</b> CNN classifier with preprocessing, augmentation, and real-time predictions. 
+        <a href="https://github.com/yashpatel85/Deep-Learning-Projects---Basic/tree/main/Image%20Segmentation%20and%20Captioning" target="_blank" rel="noopener">GitHub Repo</a>
+      </li>
+      <li>
+        <b>Personalized Medicine Recommendation System:</b> Hybrid recommender with Flask APIs, JWT auth, PostgreSQL backend. 
+        <a href="https://github.com/yashpatel85/Personalized-Medicine-Recommendation-System" target="_blank" rel="noopener">GitHub Repo</a>
+      </li>
+      <li>
+        <a href="https://github.com/yashpatel85/Resume-Assets/blob/main/Zidio%20Development%20Internship%20Completion%20Certificate.pdf" target="_blank" rel="noopener">Internship Certificate</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section id="projects" aria-label="Projects section">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card" role="region" aria-labelledby="deepfake-title">
+        <img src="https://raw.githubusercontent.com/yashpatel85/DeepfakeGuard-Deepfake-Detection-and-Content-Authenticity-Verification/main/assets/deepfakeguard_thumb.png" alt="DeepfakeGuard project preview" class="project-thumb" />
+        <h3 id="deepfake-title">
+          <a href="https://github.com/yashpatel85/DeepfakeGuard-Deepfake-Detection-and-Content-Authenticity-Verification" target="_blank" rel="noopener">
+            DeepfakeGuard – Deepfake Detection & Content Authenticity Verification
+          </a>
+        </h3>
+        <p>
+          Built a deepfake detection system using Xception/EfficientNet CNNs with 98% accuracy.
+          Includes frame extraction, face detection, Grad-CAM explainability, and FastAPI inference APIs with Docker deployment.
+        </p>
+      </div>
+      <div class="project-card" role="region" aria-labelledby="elevator-title">
+        <img src="https://raw.githubusercontent.com/yashpatel85/Elevator-Anomaly-Alert-System/main/docs/elevator_thumb.png" alt="Elevator Anomaly Alert System project preview" class="project-thumb" />
+        <h3 id="elevator-title">
+          <a href="https://github.com/yashpatel85/Elevator-Anomaly-Alert-System" target="_blank" rel="noopener">
+            Elevator Anomaly Alert System
+          </a>
+        </h3>
+        <p>
+          Designed an anomaly detection pipeline using Isolation Forest on IoT sensor data,
+          Flask REST APIs, PostgreSQL logging, and Docker for deployment readiness.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Certifications ===== -->
+  <section id="certifications" aria-label="Certifications section">
+    <h2>Certifications</h2>
+    <div class="cert-card">
+      Data Science Certification – Udemy (<a href="https://www.udemy.com/certificate/UC-7ee56909-2665-4dd0-ab61-d7b22971c477/" target="_blank" rel="noopener">Verification Link</a>)
+    </div>
+    <div class="cert-card">
+      Interactive Dashboards with Plotly and Dash – Udemy (<a href="https://www.udemy.com/certificate/UC-4ff65218-19d2-436d-a008-943331a90c3a/" target="_blank" rel="noopener">Verification Link</a>)
+    </div>
+    <div class="cert-card">
+      SQL for Data Science – Great Learning (<a href="https://olympus.mygreatlearning.com/courses/40120/certificate?pb_id=581" target="_blank" rel="noopener">Verification Link</a>)
+    </div>
+    <div class="cert-card">
+      Python Certification – Udemy (<a href="https://www.udemy.com/certificate/UC-f7c454ee-3162-4de2-930c-a1dff6f6dc9c/" target="_blank" rel="noopener">Verification Link</a>)
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" aria-label="Contact section">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:yashpatelndb@gmail.com" aria-label="Send email to Yash Patel">yashpatelndb@gmail.com</a></p>
+    <p>
+      LinkedIn:
+      <a href="https://www.linkedin.com/in/yash-patel850/" target="_blank" rel="noopener" aria-label="Visit Yash Patel's LinkedIn profile">linkedin.com/in/yash-patel850</a>
+    </p>
+    <p>
+      GitHub:
+      <a href="https://github.com/yashpatel85" target="_blank" rel="noopener" aria-label="Visit Yash Patel's GitHub profile">github.com/yashpatel85</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Yash Patel | Built with ❤️ in HTML &amp; CSS</p>
+  </footer>
+</body>
+</html>
