@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yash Patel | Portfolio</title>
   <style>
-    /* ===== Google Fonts ===== */
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Roboto+Mono&display=swap');
 
-    /* ===== Global Styles ===== */
+    /* Reset and Global Styles */
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
     body {
-      margin: 0;
       font-family: 'Poppins', 'Segoe UI', Roboto, sans-serif;
       background-color: #0d1117;
       color: #c9d1d9;
@@ -25,65 +25,61 @@
       text-decoration: none;
       transition: color 0.3s ease;
     }
-    a:hover,
-    a:focus {
+    a:hover, a:focus {
       color: #f78166;
       outline: none;
     }
     img {
       max-width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 6px 15px rgba(247, 129, 102, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(247, 129, 102, 0.35);
       transition: transform 0.3s ease;
     }
     img:hover {
       transform: scale(1.05);
     }
 
-    /* ===== Header ===== */
+    /* Sticky Header */
     header {
-      background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
-      text-align: center;
-      padding: 80px 20px 40px;
+      background: linear-gradient(135deg, #161b22, #0d1117);
       border-bottom: 2px solid #21262d;
+      padding: 20px 20px 10px;
       position: sticky;
       top: 0;
       z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
     }
     header h1 {
-      margin: 0;
-      font-size: 3rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: #f0f6fc;
       letter-spacing: 2px;
-      text-shadow: 0 0 5px #f78166;
+      margin-left: 10px;
+      user-select: none;
     }
-    header p {
-      margin: 10px auto 25px;
-      font-size: 1.2rem;
-      color: #8b949e;
-      max-width: 600px;
-      font-weight: 500;
-    }
+
+    /* Navigation styles */
     nav {
-      display: inline-flex;
-      gap: 25px;
+      display: flex;
+      gap: 20px;
       flex-wrap: wrap;
-      justify-content: center;
+      margin-right: 10px;
     }
     nav a {
       font-weight: 600;
-      font-size: 1.05rem;
-      padding: 8px 12px;
+      font-size: 1rem;
+      padding: 6px 12px;
       border-radius: 8px;
       background: rgba(88, 166, 255, 0.15);
       box-shadow: 0 0 8px rgba(88, 166, 255, 0.15);
       transition: background-color 0.3s ease, box-shadow 0.3s ease;
     }
-    nav a:hover,
-    nav a:focus {
+    nav a:hover, nav a:focus, nav a.active {
       background-color: #f78166;
-      box-shadow: 0 0 12px #f78166;
+      box-shadow: 0 0 15px #f78166;
       color: #fff;
       outline: none;
     }
@@ -92,27 +88,88 @@
       outline-offset: 3px;
     }
 
-    /* ===== Sections ===== */
+    /* Hamburger for mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      margin-right: 10px;
+      user-select: none;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: #58a6ff;
+      margin: 4px 0;
+      border-radius: 3px;
+      transition: 0.4s;
+    }
+    .hamburger.active div:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active div:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Responsive nav for mobile */
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 60px;
+        right: 0;
+        height: calc(100% - 60px);
+        background-color: #0d1117;
+        flex-direction: column;
+        gap: 25px;
+        width: 220px;
+        padding: 20px;
+        box-shadow: -5px 0 20px rgba(247, 129, 102, 0.7);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+      }
+      nav.active {
+        transform: translateX(0);
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Section container and animations */
     section {
       max-width: 1100px;
       margin: 60px auto;
       padding: 0 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
+    section.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section Headers */
     h2 {
       color: #58a6ff;
       font-weight: 700;
-      font-size: 2.2rem;
+      font-size: 2.4rem;
       border-bottom: 3px solid #21262d;
       padding-bottom: 8px;
-      margin-bottom: 30px;
+      margin-bottom: 40px;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
+
+    /* Text styles */
     p {
       font-size: 1.1rem;
       max-width: 900px;
-      margin-bottom: 1.3rem;
-      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      line-height: 1.7;
       color: #c9d1d9;
     }
     b {
@@ -123,38 +180,39 @@
       max-width: 900px;
     }
     li {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 1.1rem;
       line-height: 1.5;
     }
 
-    /* About section with image */
+    /* About section layout */
     #about {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 40px;
-      color: #c9d1d9;
+      gap: 45px;
       justify-content: center;
+      color: #c9d1d9;
     }
     #about img {
-      flex: 1 1 300px;
+      flex: 1 1 320px;
       max-width: 350px;
-      box-shadow: 0 0 20px rgba(247, 129, 102, 0.6);
+      box-shadow: 0 0 22px rgba(247, 129, 102, 0.7);
       border: 2px solid #f78166;
+      border-radius: 14px;
     }
     #about div {
-      flex: 2 1 450px;
+      flex: 2 1 480px;
       font-size: 1.2rem;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
-    /* ===== Skills ===== */
+    /* Skills */
     #skills p {
       max-width: 700px;
     }
 
-    /* ===== Experience ===== */
+    /* Experience */
     #experience ul {
       list-style-type: disc;
     }
@@ -166,88 +224,90 @@
       color: #f78166;
     }
 
-    /* ===== Projects ===== */
+    /* Projects grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
     }
     .project-card {
       background: #161b22;
       border: 1.5px solid #21262d;
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 0 10px rgba(88, 166, 255, 0.15);
+      box-shadow: 0 0 15px rgba(88, 166, 255, 0.18);
       transition: transform 0.35s ease, box-shadow 0.35s ease;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
     .project-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 10px 30px rgba(247, 129, 102, 0.5);
+      box-shadow: 0 15px 40px rgba(247, 129, 102, 0.55);
       border-color: #f78166;
     }
     .project-card h3 {
       color: #f78166;
       margin-top: 0;
-      margin-bottom: 12px;
-      font-size: 1.4rem;
+      margin-bottom: 18px;
+      font-size: 1.45rem;
       font-weight: 700;
     }
     .project-card p {
       flex-grow: 1;
       font-size: 1.1rem;
       color: #c9d1d9;
+      margin-bottom: 10px;
     }
-    /* Project thumbnail */
     .project-thumb {
       width: 100%;
       height: 180px;
       object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 15px;
-      box-shadow: 0 6px 15px rgba(247, 129, 102, 0.35);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(247, 129, 102, 0.35);
       transition: transform 0.3s ease;
+      filter: brightness(0.9);
     }
     .project-thumb:hover {
       transform: scale(1.05);
+      filter: brightness(1);
     }
 
-    /* ===== Certifications ===== */
+    /* Certifications */
     #certifications .cert-card {
       background: #161b22;
       border: 1px solid #21262d;
-      border-radius: 10px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 18px 26px;
+      margin-bottom: 26px;
       max-width: 700px;
-      box-shadow: 0 0 12px rgba(88, 166, 255, 0.12);
+      box-shadow: 0 0 16px rgba(88, 166, 255, 0.14);
       transition: box-shadow 0.3s ease;
     }
     #certifications .cert-card:hover {
-      box-shadow: 0 0 20px #f78166;
+      box-shadow: 0 0 26px #f78166;
       border-color: #f78166;
     }
     #certifications a {
       font-weight: 600;
     }
 
-    /* ===== Contact ===== */
+    /* Contact */
     #contact p {
       font-size: 1.2rem;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    /* ===== Footer ===== */
+    /* Footer */
     footer {
       text-align: center;
-      padding: 30px 15px;
+      padding: 32px 18px;
       background: #161b22;
       color: #8b949e;
       border-top: 1px solid #21262d;
       font-family: 'Roboto Mono', monospace;
-      font-size: 0.95rem;
+      font-size: 1rem;
       user-select: none;
     }
 
@@ -270,19 +330,23 @@
   <!-- ===== Header ===== -->
   <header>
     <h1>Yash Sunilbhai Patel</h1>
-    <p>AI & Data Science | Deep Learning | Computer Vision | Ex-Intern @ Zidio Development</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
+    <nav id="navbar" role="navigation" aria-label="Primary Navigation">
+      <a href="#about" class="nav-link active">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#contact" class="nav-link">Contact</a>
     </nav>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
   </header>
 
   <!-- ===== About ===== -->
-  <section id="about" aria-label="About Me section">
+  <section id="about" aria-label="About Me section" class="reveal">
     <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Portrait of Yash Patel" />
     <div>
       <h2>About Me</h2>
@@ -294,7 +358,7 @@
   </section>
 
   <!-- ===== Skills ===== -->
-  <section id="skills" aria-label="Skills section">
+  <section id="skills" aria-label="Skills section" class="reveal">
     <h2>Skills</h2>
     <p><b>Programming:</b> Python, SQL</p>
     <p><b>Deep Learning:</b> PyTorch, TensorFlow, scikit-learn, timm</p>
@@ -304,7 +368,7 @@
   </section>
 
   <!-- ===== Experience ===== -->
-  <section id="experience" aria-label="Experience section">
+  <section id="experience" aria-label="Experience section" class="reveal">
     <h2>Experience</h2>
     <p><b>Data Science and Analytics Intern – Zidio Development</b> (Apr 2025 – Jun 2025)</p>
     <ul>
@@ -323,11 +387,11 @@
   </section>
 
   <!-- ===== Projects ===== -->
-  <section id="projects" aria-label="Projects section">
+  <section id="projects" aria-label="Projects section" class="reveal">
     <h2>Projects</h2>
     <div class="projects-grid">
       <div class="project-card" role="region" aria-labelledby="deepfake-title">
-        <img src="https://raw.githubusercontent.com/yashpatel85/DeepfakeGuard-Deepfake-Detection-and-Content-Authenticity-Verification/main/assets/deepfakeguard_thumb.png" alt="DeepfakeGuard project preview" class="project-thumb" />
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Abstract AI technology" class="project-thumb" />
         <h3 id="deepfake-title">
           <a href="https://github.com/yashpatel85/DeepfakeGuard-Deepfake-Detection-and-Content-Authenticity-Verification" target="_blank" rel="noopener">
             DeepfakeGuard – Deepfake Detection & Content Authenticity Verification
@@ -339,7 +403,7 @@
         </p>
       </div>
       <div class="project-card" role="region" aria-labelledby="elevator-title">
-        <img src="https://raw.githubusercontent.com/yashpatel85/Elevator-Anomaly-Alert-System/main/docs/elevator_thumb.png" alt="Elevator Anomaly Alert System project preview" class="project-thumb" />
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="IoT sensor data visualization" class="project-thumb" />
         <h3 id="elevator-title">
           <a href="https://github.com/yashpatel85/Elevator-Anomaly-Alert-System" target="_blank" rel="noopener">
             Elevator Anomaly Alert System
@@ -354,7 +418,7 @@
   </section>
 
   <!-- ===== Certifications ===== -->
-  <section id="certifications" aria-label="Certifications section">
+  <section id="certifications" aria-label="Certifications section" class="reveal">
     <h2>Certifications</h2>
     <div class="cert-card">
       Data Science Certification – Udemy (<a href="https://www.udemy.com/certificate/UC-7ee56909-2665-4dd0-ab61-d7b22971c477/" target="_blank" rel="noopener">Verification Link</a>)
@@ -371,7 +435,7 @@
   </section>
 
   <!-- ===== Contact ===== -->
-  <section id="contact" aria-label="Contact section">
+  <section id="contact" aria-label="Contact section" class="reveal">
     <h2>Contact</h2>
     <p>Email: <a href="mailto:yashpatelndb@gmail.com" aria-label="Send email to Yash Patel">yashpatelndb@gmail.com</a></p>
     <p>
@@ -385,7 +449,57 @@
   </section>
 
   <footer>
-    <p>© 2025 Yash Patel | Built with ❤️ in HTML &amp; CSS</p>
+    <p>© 2025 Yash Patel | Built with ❤️ in HTML, CSS & JavaScript</p>
   </footer>
+
+  <script>
+    // Sticky navbar and active link on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    function changeActiveLink() {
+      let index = sections.length;
+
+      while(--index && window.scrollY + 150 < sections[index].offsetTop) {}
+      navLinks.forEach(link => link.classList.remove('active'));
+      navLinks[index].classList.add('active');
+    }
+
+    changeActiveLink();
+    window.addEventListener('scroll', changeActiveLink);
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.querySelector('nav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
+    });
+    // Close nav on nav link click (mobile)
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if(nav.classList.contains('active')) {
+          nav.classList.remove('active');
+          hamburger.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', false);
+        }
+      });
+    });
+
+    // Scroll reveal animation
+    function revealOnScroll() {
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        const trigger = window.innerHeight * 0.85;
+        if (top < trigger) {
+          section.classList.add('reveal');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
 </body>
 </html>
